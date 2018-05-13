@@ -3,12 +3,16 @@ Extensions go through three general phases:
 1. Load data assets
 
 In Gltf-Parse-Data: GLTF_PARSE_LoadDataAssets()
+
 Via a chained call at the end. A noop should return `Future.of(coreData)`
 
 2. Create data from assets
 
 In Gltf-Parse-Data: GLTF_Parse_CreateData()
-Should check if assets.extensions[extensionName] exists. If not, do nothing.
+
+Could check if assets exist or any other logic
+
+Gets GltfData and would typically do nothing other than append an object to its `extensions`, however it is possible to add additional attributes, textures, etc. into the core data as well.
 
 If so, add to the data.extensions object
 
