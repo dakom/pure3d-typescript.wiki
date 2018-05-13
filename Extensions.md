@@ -11,3 +11,7 @@ Uses the assets to setup any required data. Returns a new GltfData object where 
 3. GLTF_createScene
 
 Gets the `GltfData` and a `GltfScene` and returns a new `GltfScene`. This is called upon initial scene creation via the `GltfBridge`. The new data is set in the scene - in this case it may be via setting data at _any_ level, and often the nodes themselves are modified (in essence, replacing the `extensions` setting in the original nodes)
+
+4. GLTF_createNode
+
+Gets the original GLTF and the current `GltfNode`. Expects a new `GltfNode` to be filled in
