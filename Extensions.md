@@ -1,25 +1,13 @@
-Extensions go through three general phases:
+Extensions should supply the following functions (with the naming specific to each extension):
 
-1. Load data assets
+1. GLTF_PARSE_loadDataAssets
 
-In Gltf-Parse-Data: GLTF_PARSE_LoadDataAssets()
+Loads the assets required - json, textures, etc. returns a Future of `GltfDataAssets` where the new assets are set - usually via mixing a new object into the `extensions` object of `GltfDataAssets`
 
-Via a chained call at the end. A noop should return `Future.of(coreData)`
+2. GLTF_PARSE_createData
 
-2. Create data from assets
+Uses the assets to setup any required data. Returns a new GltfData object where the new data is set - usually via mixing in a new object into the `extensions` object of `GltfData`
 
-In Gltf-Parse-Data: GLTF_Parse_CreateData()
+3. GLTF_createScene
 
-Could check if assets exist or any other logic
-
-Gets GltfData and would typically do nothing other than append an object to its `extensions`, however it is possible to add additional attributes, textures, etc. into the core data as well.
-
-If so, add to the data.extensions object
-
-3. Create scene settings
-
-In Gltf-Bridge : getOriginalScene() OR Gltf-Parse-Nodes : GLTF_PARSE_getNodes()
-
-Depends on if extension applies to scene as a whole, or per-node
-
-_NOTE: The proprietary IBL extension goes through all these currently and can serve as an example_
+Gets the `GltfData` and a `GltfScene` and returns a new `GltfScene`. This is called upon initial scene creation via the `GltfBridge`. The new data is set in the scene - in this case it may be via setting data at _any_ level, either the scene.extensions or the nodes.
