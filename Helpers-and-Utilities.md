@@ -7,3 +7,7 @@ Shorthand for loading and then creating from gltf `file -> assets -> data`
 ### gltf_updateShaderKey()
 
 Like `GltfBridge.updateShaderKeys`, but only on a single primitive and returns a new primitive (it's up to the caller to mix this into `GltfScene`)
+
+# TODO
+
+Document animation and other helpers
