@@ -32,7 +32,7 @@ Will recursively step through each primitive and update its shader config by cal
 
 Since `shaderConfig` can be set manually on each primitive, without going through the entire `updateShaderConfigs()` loop, the lookup keys must be updated too. `updateShaderKeys()` does this for every primitive
 
-### Data Retrieval
+## Data Retrieval
 
 ### getOriginalScene()
 
