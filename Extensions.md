@@ -1,4 +1,6 @@
-Extensions must satisfy the `GLTF_PARSE_Extension` interface. See the [interface itself](https://github.com/dakom/pure3d/blob/master/src/lib/types/gltf/extensions/Gltf-Extensions-Types.ts#L17) for exact typing, what follows is the reason why and where comes into play:
+Extensions must satisfy the `GLTF_PARSE_Extension` interface. See the [interface itself](https://github.com/dakom/pure3d/blob/master/src/lib/types/gltf/extensions/Gltf-Extensions-Types.ts#L17) for exact typing, what follows is the reason why and where comes into play.
+
+Note that as of now, code for extensions must be built-in. Arbitrary extensions cannot be added on the fly (though this might change in the future)
 
 ## Setting Pure3D Scene/Nodes
 
