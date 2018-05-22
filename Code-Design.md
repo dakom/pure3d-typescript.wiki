@@ -1,4 +1,4 @@
-There are a few general choices that guide some choices throughout the code
+There are a few general choices that serve as guidelines throughout the code
 
 # Prefer local cache lookups over WebGL calls
 
