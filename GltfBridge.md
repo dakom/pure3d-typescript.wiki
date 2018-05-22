@@ -4,7 +4,7 @@
 
 The typical pipeline is `loadFile -> loadAssets -> start`. These are separated to allow for use-cases where we might already have some gltf data in memory, and to keep the code separated by concern.
 
-There is a convenience method to call all 3 via `loadGltf` which is not part of `GltfBridge`, and rather returns a new `GltfBridge` after everything is loaded.
+There is a convenience method to call all 3 via `gltf_load()` which is not part of `GltfBridge`, and rather returns a new `GltfBridge` after everything is loaded.
 
 ### loadFile()
 
