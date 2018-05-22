@@ -28,9 +28,11 @@ Similar to `GltfScene`, but per-node, and it happens at original parsing time.
 
 The following are all about allowing extensions to modify the shaders, either at init or runtime.
 
-`GltfShaderConfig` is an object that sits on each primitive and is used to signal that a shader requires re-generation.
+Notes: 
 
-In other words, if `GltfShaderConfig` has changed for any given primitive between ticks, then a new shader will be compiled.
+* `shaderConfig` is an object that sits on each primitive and it is used to pass info around specifically for shader generation in such a way that it can come from the post-serialized context (e.g. wasm, workers, etc.)
+
+* `shaderKey` must only be updated via the exported functions (see bridge and helpers). It is a hash of `shaderConfig`, used to signal when a new shader should be generated.
 
 ### initialShaderConfig()
 
@@ -42,12 +44,12 @@ Appends the `GltfShaderConfig` option with custom shader config info. Called at 
 
 ### shaderSource()
 
-Appends vertex and fragment shader sources, with the given config. Usually two techniques are used:
+Appends vertex and fragment shader sources, with the given `shaderConfig`. Usually two techniques are used:
 
 1. Generating `ifdefs`
 2. Replacing placeholders (like `%LIGHTING_VARS%`)
 
-Both of these require that the original shader code be written with these in place (in other words the original glsl shader code in pure3d must be written as so-called uber-shaders with the extension code opted-in via these techniques)
+Both of these require that the original shader code be written with these in place (in other words the original glsl shader code must be written as so-called uber-shaders with the extension code opted-in via these techniques)
 
 ## Marshalling (TODO)
 
