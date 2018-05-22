@@ -4,9 +4,9 @@ Note that as of now, code for extensions must be built-in. Arbitrary extensions 
 
 ## Setting Pure3D Scene/Nodes
 
-The following functions are all about extracting the info from the GLTF `extensions` object (on nodes or scenes or root), and injecting it (with proprietary formatting) into the Pure3D Scene/Nodes objects so that the core pipeline does not need to hunt through the original GLTF at all.
+The following functions are all about extracting the info from the original GLTF file and injecting it into the Pure3D Scene/Nodes objects so that the core pipeline does not need to hunt through the original GLTF at all.
 
-Similarly, keep in mind that the `data` object cannot be passed over the wire - so for extensions to be usable where things are marshalled (wasm, workers, etc.) - the info must be on the pure3d scene, not original data.
+Similarly, since the `data` object cannot be passed over the wire, the relevant info must be on the pure3d scene, not `data.original` (i.e. even if parsing the original weren't a heavy cost, it isn't there to work with post-serialization).
 
 ### loadAssets()
 
