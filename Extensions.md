@@ -26,11 +26,9 @@ Similar to `GltfScene`, but per-node, and it happens at original parsing time.
 
 ## Dynamic Shader Generation
 
-The following are all about allowing extensions to modify the shaders, either at init or runtime.
+`shaderConfig` is an object that sits on each primitive and it is used to indicate whether a shader needs to be re-generated or not. The shape of this object is hardcoded to fit with the custom hash function, and it should not be changed by the calling code. Neither should it be removed, as doing so would make it impossible for the renderer to know what shader to use for rendering the primitive. 
 
-Notes: 
-
-* `shaderConfig` is an object that sits on each primitive and it is used to indicate whether a shader needs to be re-generated or not. The shape of this object is hardcoded to fit with the custom hash function, and it should not be changed by the calling code. Neither should it be removed, as doing so would make it impossible for the renderer to know what shader to use for rendering the primitive.
+In other words, defining the data of the `shaderConfig` object, whether at init or runtime, is done by writing code for the functions in the extensions interface, listed below.
 
 ### initialShaderConfig()
 
@@ -38,7 +36,7 @@ Appends the `GltfShaderConfig` option with custom shader config info. Only calle
 
 ### runtimeShaderConfig()
 
-Appends the `GltfShaderConfig` option with custom shader config info. Called at init, and then whenever `GltfBridge.updateShaderConfigs()` or `updateShaderConfig` is called
+Appends the `GltfShaderConfig` option with custom shader config info. Called at init, and then whenever `GltfBridge.updateShaderConfigs()` or `gltf_updatePrimitiveShaderConfig()` is called
 
 ### shaderSource()
 
