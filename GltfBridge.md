@@ -28,6 +28,8 @@ The main workhorse for output - this renders the given `GltfScene`, using the br
 
 Will recursively step through each primitive and update its shader config by calling both the core method and each extensions `runtimeShaderConfig` method. This is usually super fast so it _can_ be called every tick but it's not always needed, therefore it's up to the caller to either skip it or call it every tick.
 
+Note that there is a helper `gltf_updatePrimitiveShaderConfig()` which can be used for updating a single primitive as a standalone
+
 ## Data Retrieval
 
 ### getOriginalScene()
