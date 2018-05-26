@@ -6,7 +6,7 @@ Shorthand for loading and then creating from gltf `file -> assets -> data`
 
 ### gltf_updateShaderConfig()
 
-Helper for updating the shaderConfig in a single primitive (doesn't push to scene, returns new primitive)
+Helper for updating the shaderConfig in a single primitive (returns new primitive- not scene)
 
 # TODO
 
