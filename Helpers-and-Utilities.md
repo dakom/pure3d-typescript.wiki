@@ -4,7 +4,7 @@ Various helpers and utility functions are exported to make working with the data
 
 Shorthand for loading and then creating from gltf `file -> assets -> data`
 
-### gltf_updateShaderConfig()
+### gltf_updatePrimitiveShaderConfig()
 
 Helper for updating the shaderConfig in a single primitive (returns new primitive- not scene)
 
