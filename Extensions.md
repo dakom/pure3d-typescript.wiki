@@ -30,9 +30,7 @@ The following are all about allowing extensions to modify the shaders, either at
 
 Notes: 
 
-* `shaderConfig` is an object that sits on each primitive and it is used to pass info around specifically for shader generation in such a way that it can come from the post-serialized context (e.g. wasm, workers, etc.)
-
-* `shaderKey` must only be updated via the exported functions (see bridge and helpers). It is a hash of `shaderConfig`, used to signal when a new shader should be generated.
+* `shaderConfig` is an object that sits on each primitive and it is used to indicate whether a shader needs to be re-generated or not. The shape of this object is hardcoded to fit with the custom hash function, and it should not be changed by the calling code. Neither should it be removed, as doing so would make it impossible for the renderer to know what shader to use for rendering the primitive.
 
 ### initialShaderConfig()
 
@@ -40,7 +38,7 @@ Appends the `GltfShaderConfig` option with custom shader config info. Only calle
 
 ### runtimeShaderConfig()
 
-Appends the `GltfShaderConfig` option with custom shader config info. Called at init, and then whenever `GltfBridge.updateShaderConfigs()` is called
+Appends the `GltfShaderConfig` option with custom shader config info. Called at init, and then whenever `GltfBridge.updateShaderConfigs()` or `updateShaderConfig` is called
 
 ### shaderSource()
 
