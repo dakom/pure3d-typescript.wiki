@@ -28,8 +28,6 @@ The main workhorse for output - this renders the given `GltfScene`, using the br
 
 Will recursively step through each primitive and update its shader config by calling both the core method and each extensions `runtimeShaderConfig` method. This is usually super fast so it _can_ be called every tick but it's not always needed, therefore it's up to the caller to either skip it or call it every tick.
 
-This will automatically update the `shaderKey` values, so `updateShaderKeys()` should _not_ be called after this method.
-
 ### updateShaderKeys()
 
 Since `shaderConfig` can be set manually on each primitive, without going through the entire `updateShaderConfigs()` loop, the lookup keys must be updated too. `updateShaderKeys()` does this for every primitive
