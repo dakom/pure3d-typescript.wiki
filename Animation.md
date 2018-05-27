@@ -4,7 +4,5 @@ For this reason, animation data is not baked into the scene, rather it's up to t
 
 However, there are two mechanisms that make working with animations a breeze:
 
-1. Animation Data _is_ parsed on the data side, into simple interfaces
-2. There are provided helpers to make updating the scene from that data a breeze.
-
-It might be worth exploring making the parsed animation something that can be serialised more easily.
+1. Animation Data _is_ parsed on the data side, into simple interfaces that can be serialised for passing alongside the scene
+2. There are provided helpers to make updating the scene from that data very simple
