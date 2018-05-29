@@ -1,5 +1,5 @@
 Tentative plan:
 
-* Add skin node tree to each node
-* Need to make sure animation updater can affect this tree
-* Data gets loaded into data, with id set on node skin
+* Mark skin nodes with new NodeKind.SKIN
+* Data gets loaded into data, with id set on the root mesh
+* Updates are done by looking at mesh's children for any Skin nodes
