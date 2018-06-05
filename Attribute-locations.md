@@ -1,5 +1,8 @@
-Attribute locations are set manually. This allows uploading data as a separate step from the shader, as well as re-using attribute data across different shaders that would have otherwise given different indexes.
+Attribute locations are can be set manually or automatically. 
+Similarly, vertex array objects can be set manually (via `createVertexArray`s) or automatically (via the `createVertexArraysForShaders` helper).
 
-If using other shaders with Gltf, attributes must _also_ be set manually otherwise they will conflict with gltf.
+In GLTF it's done manually, because this allows uploading data as a separate step from the shader, as well as re-using attribute data across different shaders that would have otherwise given different indexes.
 
-This is simple - just append the new variable names to the `renderer.globalAttributeLocations` set _before_ creating the shader
+If using other shaders with Gltf, attributes must also be set manually otherwise they will conflict with gltf.
+
+This is simple - just append the new variable names to the `renderer.globalAttributeLocations` Set _before_ creating the shader, and use `createVertexArrays` for the vao
