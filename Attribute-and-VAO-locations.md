@@ -7,3 +7,7 @@ In GLTF it's done manually, because this allows uploading data as a separate ste
 If using other shaders with Gltf, attributes must also be set manually otherwise they will conflict with gltf.
 
 This is simple - just append the new variable names to the `renderer.globalAttributeLocations` Set _before_ creating the shader, and use `createVertexArrays` for the vao
+
+Note that the vertexes _must_ be manually released after being activated, especially when combining shaders!
+
+(they do not need to be released when assigning/setup)
