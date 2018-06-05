@@ -1,5 +1,6 @@
-Attribute locations are can be set manually or automatically. 
-Similarly, vertex array objects can be set manually (via `createVertexArray`s) or automatically (via the `createVertexArraysForShaders` helper).
+Attribute locations are can be set manually/globally or automatically/per-shader.
+
+Therefore, vertex array objects can be set manually (via `createVertexArraysForRenderer`) or automatically (via the `createVertexArraysForShaders` helper).
 
 In GLTF it's done manually, because this allows uploading data as a separate step from the shader, as well as re-using attribute data across different shaders that would have otherwise given different indexes.
 
