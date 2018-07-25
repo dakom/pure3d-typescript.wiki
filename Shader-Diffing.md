@@ -1,9 +1,13 @@
 ## The problem
 
-* Every primitive requires knowing which shader to use
-* Changes to the scene affect what the shader code should be
-* Scene is updated immutably and rendered as a pure function
+* Changes to the scene and/or primitive affect what the shader code should be for each primitive
+* Multiple primitives may have the same or different shader code
+* Switching shaders unnecessarily is expensive
 * Generating and uploading a new shader is expensive
+* Scene is serialisable (no references to shader)
+* Scene is immutable (no direct lookups)
+
+Conclusion: Shaders must be created only when necessary, based on the _values_ of scene + primitives, and shared where _relevant_ values match.
 
 ## The solution
 
