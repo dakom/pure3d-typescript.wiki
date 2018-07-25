@@ -7,3 +7,5 @@ If using other shaders with Gltf, attributes must also be set manually otherwise
 This is very simple to do, just append the new variable names to `renderer.attributes.globalLocations` _before_ creating the shader, and call `renderer.attributes.getLocationInRenderer()` to get the locations. Since `renderer.attributes.globalLocations` is a Set it's safe to just blindly add the same attribute name for various different shaders without fear of a conflict.
 
 For setups that are using an automatic flow, just call `renderer.attributes.getLocationInShader()` which will need the `program` as an argument (so that it can get the location).
+
+See the example code, particularly DualGltf and Basic Box examples (non-gltf), for demos.
