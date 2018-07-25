@@ -1,8 +1,6 @@
 ### 1. Nodes point at animations (not the other way around)
 
-This is required to avoid traversing the tree unnecessarily. If the animations pointed at nodes, the way it's setup in the loaded gltf file, they'd need to be found by a value on the node (such as originalId) rather than via a table lookup.
-
-_Note to self: uh... is this still true? If so why do animations need originalNodeId??_
+This is required to allow non-baked nodes to be targeted by dynamic animations. In other words, if we add some node at runtime, and generate some animation, it's much nicer to not have to fake an "originalNodeId" for targeting, and this is doable since the new node will point at the animation (which does get its own id, as usual)
 
 ### 2. Animation updates are by the caller
 
