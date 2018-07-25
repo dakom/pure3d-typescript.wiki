@@ -15,7 +15,7 @@
 
 ## Performance concerns
 
-All of this happens every tick (though of course cache misses are typically only on the first tick). Therefore, creating `shaderConfig` and hashing it must be very fast (and they are - setting `shaderConfig` is mostly unrolled settings of flags, and the hash is a hand-tuned approach that was tested fairly extensively).
+All of this happens every tick (though of course cache misses are typically only on the first tick). Therefore, creating `shaderConfig` and hashing it must be very fast (and they are - setting `shaderConfig` is mostly unrolled settings of flags, and the hash is a hand-tuned approach that was tested against several other approaches).
 
 This is one of the reasons why extensions are hardcoded rather than an open and flexible api (though conceptually they _could_ be dynamically loaded and just append the hash string).
 
