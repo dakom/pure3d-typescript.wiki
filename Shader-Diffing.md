@@ -11,9 +11,11 @@
 
 2. This object is hashed, resulting in a `shaderHash` (just a plain string).
 
-3. This hash is used as the key for looking up a shader in a global `Map<string, Shader>`. In other words, this global lookup is based on this runtime derivation, not a reference to any particular object in the scene or primitive.
+3. This hash is used as the key for looking up a shader in a global `Map<string, Shader>`.
 
 4. If the shader is not found for that hash, it is compiled and stored. ~~Compiling a shader requires passing the `shaderConfig` object (and nothing else)~~ Compiling a shader requires passing the data, scene, and primitive (note to self - should just need data and shaderConfig?)
+
+This allows decoupling the shader lookup from referencing any particular instance of the scene or primitive, it only cares about the _values_ that have changed.
 
 ## Performance concerns
 
