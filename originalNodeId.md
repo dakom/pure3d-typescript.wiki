@@ -1,4 +1,4 @@
-The original nodes in a Gltf get their index as `originalNodeId`, an optional property on the `GltfNodeType`
+The original nodes in a Gltf get their index as `originalNodeId`, an optional property on the `GltfNode` Type.
 
 This can be used in combination with `GltfData` to get all the associated info in the original gltf.
 
