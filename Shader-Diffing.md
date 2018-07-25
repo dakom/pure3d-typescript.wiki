@@ -11,7 +11,7 @@ Conclusion: Shaders must be created only when necessary, based on the _values_ o
 
 ## The solution
 
-1. A plain object called `shaderConfig` is derived for each scene + primitive combo. 
+1. A plain object called `shaderConfig` is derived for each scene + primitive combo, based on inspecting only shader-specific properties.
 
 2. This object is hashed, resulting in a `shaderHash` (just a plain string).
 
