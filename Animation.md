@@ -1,6 +1,6 @@
 ### 1. Nodes point at animations (not the other way around)
 
-This is required to allow non-baked nodes to be targeted by dynamic animations. In other words, if we add some node at runtime, and generate some animation, it's much nicer to not have to fake an "originalNodeId" for targeting, and this is doable since the new node will point at the animation (which does get its own id, as usual)
+This is required to allow non-baked nodes to be targeted by dynamic animations. In other words, if we add some node at runtime, and generate some animation, it's much nicer to not have to fake an "originalNodeId" for targeting - rather, the node will point at the newly created animation (i.e. by adding the animationId to its list)
 
 ### 2. Animation updates are by the caller
 
