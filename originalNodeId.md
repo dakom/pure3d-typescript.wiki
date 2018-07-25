@@ -1,7 +1,7 @@
-The original nodes in a Gltf get their index as `originalNodeId`, an optional property on the `GltfNode` Type.
+The nodes that were loaded from a Gltf get their original index as `originalNodeId`, an optional property on the `GltfNode` Type.
 
-This can be used in combination with `GltfData` to get all the associated info in the original gltf.
+This can be used in combination with `GltfData` to get all the associated info in the original gltf, for example to inspect `extra` fields or to look up the original data buffers.
 
 At runtime, it is only used by the skin/joint system for finding and updating the nodes that are affected by skin transforms.
 
-For parsing, it is also used - and primitives need additional values like the originalMeshId. Since these are just simple numbers and may be useful for debugging or getting at `extra` stuff in the original Gltf, they are carried along through the scene even after parsing is completed.
+Animations do _not_ use this value - rather it's only used during parsing to create the reverse lookup keys.
