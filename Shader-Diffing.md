@@ -11,13 +11,13 @@ Conclusion: Shaders must be created only when necessary, based on the _values_ o
 
 ## The solution
 
-1. A plain object called `shaderConfig` is derived for each scene + primitive combo, based on inspecting only shader-specific properties.
+1. A plain object is derived for each scene and primitive, based on inspecting only shader-specific properties. The exact shape is different for the scene vs. primitive, but the concept is the same - a plain `shaderConfig` object.
 
-2. This object is hashed, resulting in a `shaderHash` (just a plain string).
+2. A hash is constructed for each `sceneShaderConfig` + `primitiveShaderConfig`, resulting in a `shaderHash` (just a plain string).
 
 3. This hash is used as the key for looking up a shader in a global `Map<string, Shader>`.
 
-4. If the shader is not found for that hash, it is compiled and stored. ~~Compiling a shader requires passing the `data` and `shaderConfig` object (and nothing else)~~ Compiling a shader requires passing the data, scene, and primitive (note to self - should just need data and shaderConfig?)
+4. If the shader is not found for that hash, it is compiled and stored. Compiling a shader requires passing the `data` and `shaderConfig` objects (and nothing else)
 
 This allows decoupling the shader lookup from referencing any particular instance of the scene or primitive, it only cares about the _values_ that have changed.
 
