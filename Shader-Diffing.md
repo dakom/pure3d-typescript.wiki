@@ -11,7 +11,7 @@
 
 2. This object is hashed, resulting in a `shaderHash` (just a plain string). This hash is used to lookup in a global map for a compiled shader.
 
-3. If the shader is not found for that hash, it is compiled and stored. Compiling a shader requires passing the `shaderConfig` object (and nothing else)
+3. If the shader is not found for that hash, it is compiled and stored. ~~Compiling a shader requires passing the `shaderConfig` object (and nothing else)~~ Compiling a shader requires passing the data, scene, and primitive (note to self - should just need data and shaderConfig?)
 
 ## Performance concerns
 
