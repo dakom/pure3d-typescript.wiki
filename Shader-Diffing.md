@@ -1,8 +1,8 @@
 ## The problem
 
-* Scene is updated immutably and rendered as a pure function
 * Every primitive requires knowing which shader to use
 * Changes to the scene affect what the shader code should be
+* Scene is updated immutably and rendered as a pure function
 * Generating and uploading a new shader is expensive
 
 ## The solution
